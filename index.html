@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#BA0C2F" />
+  <title>Johnnie Weekend · MSG</title>
+  <style>
+    :root {
+      --red: #BA0C2F;
+      --navy: #051C2C;
+      --cream: #F8F4F0;
+      --paper: #FFFFFF;
+      --text: #1A1714;
+      --line: rgba(5, 28, 44, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: 92px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero { position: relative; min-height: 320px; color: #fff; overflow: hidden; }
+    .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .hero .veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(186,12,47,0.45) 0%, rgba(186,12,47,0.65) 45%, #BA0C2F 100%);
+    }
+    .hero-inner { position: relative; z-index: 1; padding: 36px 20px 28px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 5px 10px; margin-bottom: 12px;
+    }
+    .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }
+    .hero .subtitle { font-size: 0.95rem; opacity: 0.95; margin-bottom: 18px; }
+    .cd-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 0 auto; }
+    .cd-group { background: rgba(5, 28, 44, 0.55); border: 1px solid rgba(255,255,255,0.2); padding: 10px 8px 12px; }
+    .cd-title { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; opacity: 0.9; }
+    .countdown { display: flex; justify-content: center; gap: 8px; }
+    .cd-box .num { display: block; font-family: Georgia, serif; font-size: 1.55rem; line-height: 1; }
+    .cd-box .label { display: block; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-top: 3px; }
+    .header-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .header-links a {
+      display: block;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 8px 9px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+    .header-links a span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 3px;
+    }
+    .container { max-width: 480px; margin: -6px auto 0; padding: 0 14px 24px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: var(--paper); border: 1px solid var(--line); margin-bottom: 12px; overflow: hidden; }
+    .card h2 { font-family: Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--red); padding: 14px 16px 12px; border-bottom: 3px solid var(--navy); }
+    .card-body { padding: 14px 16px 16px; }
+    .body-text { font-size: 0.95rem; }
+    .event-meta { display: grid; gap: 12px; font-size: 0.94rem; }
+    .event-meta > div { display: flex; gap: 12px; align-items: flex-start; }
+    .event-meta .label { min-width: 68px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); font-weight: 700; padding-top: 3px; }
+    a { color: var(--red); font-weight: 600; text-decoration: none; font-size: 0.88rem; }
+    .sched { display: grid; }
+    .sched-row { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .sched-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sched-row:first-child { padding-top: 0; }
+    .sched-time { min-width: 88px; font-size: 0.78rem; font-weight: 700; color: #fff; background: var(--red); padding: 6px 8px; text-align: center; align-self: flex-start; line-height: 1.25; }
+    .sched-what { font-size: 0.93rem; padding-top: 4px; }
+    .players-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .player-chip { background: var(--navy); color: #fff; text-align: center; padding: 11px 8px; font-weight: 600; font-size: 0.88rem; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--red); display: flex; z-index: 100; padding: 0 0 env(safe-area-inset-bottom); }
+    .nav-item { flex: 1; background: none; border: none; color: rgba(255,255,255,0.7); padding: 12px 4px 10px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+    .nav-item .nav-icon { display: block; font-size: 1.15rem; margin-bottom: 3px; }
+    .nav-item.active { color: #fff; background: var(--navy); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img class="bg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/1280px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg" alt="Madison Square Garden" />
+    <div class="veil"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">New York · MSG</div>
+      <h1>Johnnie Weekend</h1>
+      <div class="subtitle">St. John's vs Seton Hall · Jan 22–23, 2027</div>
+      <div class="cd-wrap">
+        <div class="cd-group">
+          <div class="cd-title">Arrival · Fri Jan 22</div>
+          <div class="countdown">
+            <div class="cd-box"><span class="num" id="fri-days">–</span><span class="label">Days</span></div>
+            <div class="cd-box"><span class="num" id="fri-hours">–</span><span class="label">Hrs</span></div>
+          </div>
+        </div>
+        <div class="cd-group">
+          <div class="cd-title">Tip-off · Sat Jan 23</div>
+          <div class="countdown">
+            <div class="cd-box"><span class="num" id="sat-days">–</span><span class="label">Days</span></div>
+            <div class="cd-box"><span class="num" id="sat-hours">–</span><span class="label">Hrs</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="https://www.marriott.com/en-us/hotels/nycec-aloft-new-york-chelsea/overview/" target="_blank" rel="noopener">Aloft Chelsea<span>132 W 28th St</span></a>
+        <a href="https://www.msg.com/" target="_blank" rel="noopener">Madison Square Garden<span>4 Pennsylvania Plaza</span></a>
+        <a href="https://redstormsports.com/sports/mens-basketball/schedule" target="_blank" rel="noopener">Red Storm Schedule<span>Official athletics</span></a>
+        <a href="https://www.espn.com/mens-college-basketball/game/_/gameId/401920618/seton-hall-st-johns" target="_blank" rel="noopener">Game Info<span>ESPN / Peacock</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="section-friday" class="section active">
+      <div class="card">
+        <h2>Quick Notes</h2>
+        <div class="card-body"><p class="body-text">Most of the crew (17 of us) arriving Friday, January 22. Dinner plans for Friday night — location TBD. Suggestions welcome!</p></div>
+      </div>
+      <div class="card">
+        <h2>Friday, January 22</h2>
+        <div class="card-body">
+          <div class="sched">
+            <div class="sched-row">
+              <div class="sched-time">Afternoon / Evening</div>
+              <div class="sched-what">Arrivals at Aloft New York Chelsea</div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">Dinner</div>
+              <div class="sched-what">Friday night dinner — spot TBD (Chelsea / near MSG ideas welcome)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-game" class="section">
+      <div class="card">
+        <h2>Saturday, January 23 · Game Day</h2>
+        <div class="card-body">
+          <div class="event-meta" style="margin-bottom:16px;">
+            <div><span class="label">Matchup</span><span>St. John's Red Storm vs Seton Hall Pirates</span></div>
+            <div><span class="label">Tip-off</span><span>12:00 PM ET at Madison Square Garden</span></div>
+            <div><span class="label">Broadcast</span><span>Peacock</span></div>
+          </div>
+          <div class="sched">
+            <div class="sched-row">
+              <div class="sched-time">Morning</div>
+              <div class="sched-what">Coffee / breakfast near the hotel or MSG</div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">~11:00 AM</div>
+              <div class="sched-what">Head to Madison Square Garden (short walk from Aloft)</div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">12:00 PM</div>
+              <div class="sched-what">Tip-off — Let's go Johnnies!</div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">After game</div>
+              <div class="sched-what">Departures (most leaving Saturday or Sunday)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-info" class="section">
+      <div class="card">
+        <h2>The Crew</h2>
+        <div class="card-body">
+          <p class="body-text" style="margin-bottom:12px;">17 Johnnie friends heading to the Garden.</p>
+          <div class="players-grid">
+            <div class="player-chip">The 17</div>
+            <div class="player-chip">Johnnie Crew</div>
+            <div class="player-chip">Red Storm</div>
+            <div class="player-chip">MSG Bound</div>
+          </div>
+          <p class="body-text" style="margin-top:12px; font-size:0.85rem; opacity:0.8;">Names can be added later — drop them in the chat!</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Hotel</h2>
+        <div class="card-body">
+          <div class="event-meta">
+            <div><span class="label">Where</span><span>Aloft by Marriott New York Chelsea<br>132 W 28th St, New York, NY 10001</span></div>
+            <div><span class="label">Notes</span><span>Modern Aloft, great location — easy walk to MSG, Chelsea Market, High Line, etc.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Useful Links</h2>
+        <div class="card-body">
+          <p><a href="https://www.marriott.com/en-us/hotels/nycec-aloft-new-york-chelsea/overview/" target="_blank">Hotel details & booking</a></p>
+          <p style="margin-top:8px;"><a href="https://www.msg.com/" target="_blank">Madison Square Garden</a></p>
+          <p style="margin-top:8px;"><a href="https://redstormsports.com/" target="_blank">St. John's Red Storm Athletics</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-section="friday" onclick="showSection('friday')">
+      <span class="nav-icon">🌃</span>
+      <span>Friday</span>
+    </button>
+    <button class="nav-item" data-section="game" onclick="showSection('game')">
+      <span class="nav-icon">🏀</span>
+      <span>Game Day</span>
+    </button>
+    <button class="nav-item" data-section="info" onclick="showSection('info')">
+      <span class="nav-icon">ℹ️</span>
+      <span>Info</span>
+    </button>
+  </nav>
+
+  <script>
+    const FRI_DATE = new Date("2027-01-22T17:00:00-05:00");
+    const SAT_DATE = new Date("2027-01-23T12:00:00-05:00");
+    function showSection(name) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("section-" + name).classList.add("active");
+      document.querySelector('.nav-item[data-section="' + name + '"]').classList.add("active");
+    }
+    function parts(target) {
+      let diff = target - new Date();
+      if (diff < 0) return [0, 0];
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      return [days, hours];
+    }
+    function updateCountdown() {
+      const [fd, fh] = parts(FRI_DATE);
+      const [sd, sh] = parts(SAT_DATE);
+      document.getElementById("fri-days").textContent = fd;
+      document.getElementById("fri-hours").textContent = fh;
+      document.getElementById("sat-days").textContent = sd;
+      document.getElementById("sat-hours").textContent = sh;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>
